@@ -2033,7 +2033,8 @@
     .escala-estado button { display: block; margin: 14px auto 0; padding: 10px 18px; border: 2px solid #2563eb; background: #ffffff; color: #2563eb; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
     .escala-estado.erro { color: #dc2626; font-weight: 700; }
     .escala-imagem { max-width: 100%; max-height: 70vh; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.12); cursor: zoom-in; }
-    .escala-data { font-size: 0.8rem; color: #64748b; margin: 0 0 8px; }
+    .escala-data { display: inline-block; max-width: 100%; font-size: 0.82rem; font-weight: 600; color: #ffffff; background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 7px 16px; border-radius: 999px; box-shadow: 0 3px 8px rgba(37,99,235,.3); margin: 0 0 12px; line-height: 1.4; }
+    .escala-data:empty { display: none; }
     .escala-aviso { margin: 0 0 10px; font-size: 0.85rem; font-weight: 700; color: #dc2626; }
     .escala-aviso:empty { display: none; }
     .escala-corpo.a-arrastar { outline: 3px dashed #2563eb; outline-offset: -6px; background: #eff6ff; }
@@ -3332,6 +3333,7 @@
     const ESCALA_DB_URL = "https://sc-lab-82af7-default-rtdb.europe-west1.firebasedatabase.app"; /* colar aqui o endereço da base de dados, ex.: "https://o-meu-projeto-default-rtdb.europe-west1.firebasedatabase.app" */
     const ESCALA_MAX_LADO = 1800;        /* a fotografia é reduzida para, no máximo, 1800 px */
     const ESCALA_MAX_CARACTERES = 1400000;
+    const ESCALA_NOVA_HORAS = 12;      /* durante quantas horas após a atualização aparece o selo «Nova» */
     const ESCALA_AVISO_DIAS = 7;       /* a partir de quantos dias sem atualização aparece o aviso a vermelho */
     let escalaAtual = null;
     let escalaDeCache = false;   /* true quando a imagem mostrada é a cópia guardada no telemóvel (ainda sem confirmação do servidor) */
@@ -3455,14 +3457,14 @@
       document.getElementById("escalaEstado").style.display = "none";
       const el = document.getElementById("escalaData");
       el.textContent = "";
-      /* «Nova»: a escala mudou desde a última vez que esta pessoa a viu (não aparece na primeira utilização) */
-      if (vistaAntes && dados.atualizada && dados.atualizada !== vistaAntes) {
+      const d = new Date(dados.atualizada);
+      /* «Nova»: aparece durante ESCALA_NOVA_HORAS horas após a atualização da escala */
+      if (!isNaN(d) && (Date.now() - d.getTime()) >= 0 && (Date.now() - d.getTime()) < ESCALA_NOVA_HORAS * 3600000) {
         const nova = document.createElement("span");
         nova.className = "escala-nova";
         nova.textContent = "Nova";
         el.appendChild(nova);
       }
-      const d = new Date(dados.atualizada);
       if (!isNaN(d)) {
         el.appendChild(document.createTextNode(
           "Atualizada em " + d.toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }) +
