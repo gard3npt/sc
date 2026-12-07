@@ -1141,7 +1141,9 @@
       padding: 8px;
       color: #94a3b8;
       font-size: 12px;
-      background: #222;
+      background: #1b1f24;
+      border-top: 3px solid #4f9cf9;
+      box-shadow: 0 -6px 18px rgba(79,156,249,0.35);
       z-index: 1000;
     }
 
@@ -1711,6 +1713,28 @@
     .container .dropdown-content .hub-button { padding-left: 20px !important; padding-right: 32px !important; letter-spacing: 0.1px; }
     .container .hub-button:active { transform: translateY(-1px) scale(0.99); }
 
+    /* flash de luz que atravessa o botão ao passar o rato */
+    .container .hub-button::before, .header-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: skewX(-20deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .header-btn { position: relative; overflow: hidden; }
+    @media (hover: hover) {
+      .container .hub-button:hover::before, .header-btn:hover::before { animation: botaoFlash 1.1s ease-out; }
+    }
+    @keyframes botaoFlash {
+      0%   { left: -80%; opacity: 1; }
+      100% { left: 135%; opacity: 1; }
+    }
+
     /* entrada suave, um cartão após o outro */
     .container .hub-button:nth-child(2) { animation-delay: 0.05s; }
     .container .hub-button:nth-child(3) { animation-delay: 0.10s; }
@@ -1725,6 +1749,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .container .hub-button { animation: none; opacity: 1; transition: none; }
+      .container .hub-button:hover::before, .header-btn:hover::before { animation: none; }
     }
 
     /* Computador: página inicial (2 colunas), Ferramentas (2) e Embalagens (3). Os botões seguem a ordem do código
@@ -2895,7 +2920,7 @@
 
   <script>
     /* Data da última atualização (AAAA-MM-DD): aparece no fim do menu (☰) e ao carregar em "Agajota" no rodapé; alterável na área de controlo (2) ou aqui */
-    let ULTIMA_ATUALIZACAO = '2026-11-22';
+    let ULTIMA_ATUALIZACAO = '2026-12-07';
     /* Normalmente false: a data é automática (a em que o index.html foi substituído no alojamento; a de cima é a reserva). Fica true só nas atualizações em que escreveste uma data no calendário do administrador: nessa, vale a data de cima. */
     let DATA_MANUAL = false;
     /* Botões e links editados no administrador 3 (vazio = os que estão no site). Uma linha: é reescrita ao descarregar o index */
